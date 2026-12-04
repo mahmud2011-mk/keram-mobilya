@@ -1,485 +1,113 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KERAM MOBILYA | متجر الأثاث</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{
-  --cream:#f7f3eb;
-  --brown:#4b3327;
-  --gold:#b18a51;
-  --light:#fffdf8;
-  --muted:#887d70;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--brown);font-family:Arial,sans-serif}
-header{background:var(--brown);color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:23px;font-weight:bold;letter-spacing:2px}
-header a{color:white;text-decoration:none;margin:0 8px}
-.hero{text-align:center;padding:75px 20px;background:linear-gradient(120deg,#eee4d3,#faf7f0)}
-.hero h1{font-size:36px;margin:0 0 15px}
-.hero p{color:#766858;font-size:17px}
-.btn{background:var(--gold);color:white;border:0;padding:12px 22px;border-radius:7px;cursor:pointer;font-size:15px}
-.btn:hover{opacity:.9}
-section{padding:40px 6%}
-.section-title{text-align:center;font-size:27px;margin-bottom:28px}
-.categories{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:25px}
-.categories button{border:1px solid var(--gold);background:transparent;color:var(--brown);padding:10px 18px;border-radius:20px;cursor:pointer}
-.categories button.active{background:var(--brown);color:white}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-.card{background:var(--light);border-radius:12px;overflow:hidden;box-shadow:0 4px 18px #4b332710}
-.card img{width:100%;height:210px;object-fit:cover;background:#e8dfd1}
-.card-content{padding:16px}
-.card h3{margin:0 0 8px}
-.card p{color:var(--muted);font-size:14px;min-height:35px}
-.price{font-weight:bold;color:var(--gold);line-height:1.8}
-.card .btn{width:100%;margin-top:12px}
-.empty{text-align:center;padding:30px;color:var(--muted)}
-.panel{background:var(--light);padding:22px;border-radius:12px;max-width:650px;margin:20px auto}
-input,textarea,select{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ddd2c2;border-radius:7px;font-size:15px;background:white}
-label{font-size:14px}
-.cart-item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;padding:12px 0;align-items:center}
-footer{text-align:center;background:var(--brown);color:white;padding:25px;margin-top:35px}
-.hidden{display:none!important}
-.notice{text-align:center;color:#8b5b28;margin:10px}
-.admin-box{border-top:1px solid #ddd;padding-top:20px;margin-top:20px}
-@media(max-width:600px){.hero h1{font-size:27px}header{justify-content:center;text-align:center}.logo{width:100%}}
+:root{--cream:#f7f3eb;--brown:#4b3327;--gold:#b18a51;--paper:#fffdf8;--muted:#887d70}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--brown);font-family:Arial,sans-serif;line-height:1.6}
+header{background:var(--brown);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:bold;letter-spacing:1.5px}nav{display:flex;gap:16px;flex-wrap:wrap}a{color:inherit;text-decoration:none}
+nav a{color:white}.hero{text-align:center;padding:65px 18px;background:linear-gradient(120deg,#eee4d3,#faf7f0)}
+.hero h1{font-size:clamp(26px,5vw,40px);margin:0 0 10px}.hero p{color:#766858}
+.btn{background:var(--gold);color:white;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font-size:15px}
+.btn:disabled{opacity:.55;cursor:wait}section{padding:38px 5%}.title{text-align:center;font-size:27px;margin:0 0 24px}
+.categories{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:22px}.categories button{border:1px solid var(--gold);background:transparent;color:var(--brown);border-radius:20px;padding:9px 16px}
+.categories button.active{background:var(--brown);color:white}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card,.panel{background:var(--paper);border-radius:12px;overflow:hidden;box-shadow:0 4px 18px #4b332710}
+.card img{width:100%;height:210px;object-fit:cover;background:#e8dfd1}.content{padding:15px}.content p{color:var(--muted);font-size:14px;min-height:36px}
+.price{font-weight:bold;color:var(--gold);line-height:1.9}.card .btn{width:100%;margin-top:10px}
+.panel{padding:20px;max-width:720px;margin:15px auto}.empty,.notice{text-align:center;color:var(--muted);padding:20px}
+input,textarea,select{width:100%;padding:12px;margin:6px 0 13px;border:1px solid #ddd2c2;border-radius:7px;font-size:16px;background:white}
+label{font-size:14px}.cart-item{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;padding:10px 0;align-items:center}
+.hidden{display:none!important}.admin-box{border-top:1px solid #ddd;padding-top:18px;margin-top:18px}
+footer{text-align:center;background:var(--brown);color:white;padding:25px;margin-top:25px}
+.status{max-width:720px;margin:12px auto;padding:12px;border-radius:8px;text-align:center;background:#fff7e8;color:#704d24}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{justify-content:center}.hero{padding:48px 16px}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="logo">KERAM MOBILYA</div>
-  <nav>
-    <a href="#home">الرئيسية</a>
-    <a href="#products">المنتجات</a>
-    <a href="#cart">السلة (<span id="cart-count">0</span>)</a>
-  </nav>
-</header>
-
-<div class="hero" id="home">
-  <h1>أناقة منزلك تبدأ من هنا</h1>
-  <p>اكتشفوا مجموعتنا المختارة من الأثاث المنزلي</p>
-  <a href="#products"><button class="btn">تصفح المنتجات</button></a>
-</div>
-
-<section id="products">
-  <h2 class="section-title">منتجاتنا</h2>
-  <div class="categories" id="categories">
-    <button class="active" data-category="all">الكل</button>
-  </div>
-  <div class="products" id="products-list">
-    <p class="empty">جاري تحميل المنتجات...</p>
-  </div>
-</section>
-
-<section id="cart">
-  <h2 class="section-title">سلة المشتريات</h2>
-  <div class="panel">
-    <div id="cart-items"><p class="empty">السلة فارغة حالياً</p></div>
-    <h3 id="cart-total">الإجمالي: $0</h3>
-    <button class="btn" onclick="showCheckout()">إتمام الطلب</button>
-  </div>
-</section>
-
-<section id="checkout" class="hidden">
-  <h2 class="section-title">معلومات التوصيل</h2>
-  <div class="panel">
-    <form id="checkout-form">
-      <label>الاسم الكامل</label>
-      <input id="customer-name" required>
-      <label>رقم الهاتف</label>
-      <input id="phone" type="tel" required>
-      <label>المحافظة</label>
-      <input id="governorate" required>
-      <label>المدينة</label>
-      <input id="city">
-      <label>العنوان بالتفصيل</label>
-      <textarea id="address" required></textarea>
-      <label>ملاحظات إضافية</label>
-      <textarea id="notes"></textarea>
-      <p class="notice">سيتم التواصل معكم لتأكيد الطلب وتكلفة التوصيل.</p>
-      <button class="btn" type="submit">تأكيد الطلب</button>
-    </form>
-    <p id="checkout-message"></p>
-  </div>
-</section>
-
-<section id="admin">
-  <h2 class="section-title">إدارة المتجر</h2>
-  <div class="panel">
-    <p>دخول المدير</p>
-    <form id="login-form">
-      <label>البريد الإلكتروني</label>
-      <input id="admin-email" type="email" required>
-      <label>كلمة المرور</label>
-      <input id="admin-password" type="password" required>
-      <button class="btn" type="submit">تسجيل الدخول</button>
-    </form>
-    <p id="admin-message"></p>
-
-    <div id="admin-dashboard" class="hidden admin-box">
-      <h3>إضافة منتج جديد</h3>
-      <form id="product-form">
-        <label>اسم المنتج</label>
-        <input id="product-name" required>
-        <label>الوصف</label>
-        <textarea id="product-description"></textarea>
-        <label>التصنيف</label>
-        <input id="product-category" placeholder="غرف نوم، صالونات، طاولات...">
-        <label>السعر بالدولار</label>
-        <input id="product-usd" type="number" min="0" step="0.01" required>
-        <label>السعر بالليرة السورية</label>
-        <input id="product-syp" type="number" min="0" step="1" required>
-        <label>صورة المنتج</label>
-        <input id="product-image" type="file" accept="image/*">
-        <button class="btn" type="submit">حفظ المنتج</button>
-      </form>
-      <hr>
-      <h3>الطلبات الواردة</h3>
-      <button class="btn" onclick="loadOrders()">تحديث الطلبات</button>
-      <div id="orders-list"></div>
-      <button class="btn" onclick="logout()" style="margin-top:15px">تسجيل الخروج</button>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="logo">KERAM MOBILYA</div>
-  <p>سوريا | أثاث منزلي يجمع بين الجودة والأناقة</p>
-  <p>للتواصل: +963 996 662 328</p>
-</footer>
-
+<header><div class="logo">KERAM MOBILYA</div><nav><a href="#home">الرئيسية</a><a href="#products">المنتجات</a><a href="#cart">السلة (<span id="cart-count">0</span>)</a></nav></header>
+<div class="hero" id="home"><h1>أناقة منزلك تبدأ من هنا</h1><p>اكتشفوا مجموعتنا المختارة من الأثاث المنزلي</p><a href="#products"><button class="btn">تصفح المنتجات</button></a></div>
+<div id="connection-status" class="status">جاري الاتصال بقاعدة البيانات...</div>
+<section id="products"><h2 class="title">منتجاتنا</h2><div class="categories" id="categories"><button class="active" data-category="all">الكل</button></div><div class="products" id="products-list"><p class="empty">جاري تحميل المنتجات...</p></div></section>
+<section id="cart"><h2 class="title">سلة المشتريات</h2><div class="panel"><div id="cart-items"><p class="empty">السلة فارغة حالياً</p></div><h3 id="cart-total">الإجمالي: $0</h3><button class="btn" onclick="showCheckout()">إتمام الطلب</button></div></section>
+<section id="checkout" class="hidden"><h2 class="title">معلومات التوصيل</h2><div class="panel"><form id="checkout-form">
+<label>الاسم الكامل</label><input id="customer-name" required>
+<label>رقم الهاتف</label><input id="phone" type="tel" required>
+<label>المحافظة</label><input id="governorate" required>
+<label>المدينة</label><input id="city">
+<label>العنوان بالتفصيل</label><textarea id="address" required></textarea>
+<label>ملاحظات إضافية</label><textarea id="notes"></textarea>
+<p class="notice">سيتم التواصل معكم لتأكيد الطلب وتكلفة التوصيل.</p><button class="btn" type="submit">تأكيد الطلب</button></form><p id="checkout-message"></p></div></section>
+<section id="admin"><h2 class="title">إدارة المتجر</h2><div class="panel"><p>دخول المدير</p><form id="login-form"><label>البريد الإلكتروني</label><input id="admin-email" type="email" required><label>كلمة المرور</label><input id="admin-password" type="password" required><button class="btn" type="submit">تسجيل الدخول</button></form><p id="admin-message"></p>
+<div id="admin-dashboard" class="hidden admin-box"><h3>إضافة منتج جديد</h3><form id="product-form"><label>اسم المنتج</label><input id="product-name" required><label>الوصف</label><textarea id="product-description"></textarea><label>التصنيف</label><input id="product-category" placeholder="غرف نوم، صالونات، طاولات..."><label>السعر بالدولار</label><input id="product-usd" type="number" min="0" step=".01" required><label>السعر بالليرة السورية</label><input id="product-syp" type="number" min="0" step="1" required><label>صورة المنتج</label><input id="product-image" type="file" accept="image/*"><button class="btn" type="submit">حفظ المنتج</button></form><hr><h3>الطلبات الواردة</h3><button class="btn" onclick="loadOrders()">تحديث الطلبات</button><div id="orders-list"></div><button class="btn" onclick="logout()" style="margin-top:15px">تسجيل الخروج</button></div></div></section>
+<footer><div class="logo">KERAM MOBILYA</div><p>سوريا | أثاث منزلي يجمع بين الجودة والأناقة</p><p>للتواصل: +963 996 662 328</p></footer>
 <script>
-/* ضع بيانات Supabase هنا لاحقاً */
-const SUPABASE_URL = "const SUPABASE_URL = "https://qzbummgqtpnmegwtubsr.supabase.co";
-";
-const SUPABASE_KEY = "const SUPABASE_KEY = "sb_publishable_-vZT3rfudf-_uMYZ7OzUIg_rKynRQfF";";
-
-let db = null;
-let products = [];
-let cart = [];
-
-if (SUPABASE_URL.startsWith("https://") &&
-    SUPABASE_KEY.startsWith("sb_publishable_")) {
-  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-}
-
-function money(value){
-  return Number(value || 0).toLocaleString("en-US");
-}
-
+/* إعداد اتصال Supabase */
+const SUPABASE_URL = "https://qzbummgqtpnmegwtubsr.supabase.co";
+const SUPABASE_KEY = "sb_publishable_-vZT3rfudf-_uMYZ7OzUIg_rKynRQfF";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let products=[],cart=[];
+const $=id=>document.getElementById(id);
+function money(v){return Number(v||0).toLocaleString("en-US")}
+function setStatus(msg){$("connection-status").textContent=msg}
 async function loadProducts(){
-  const list = document.getElementById("products-list");
-
-  if(!db){
-    list.innerHTML = '<p class="empty">المتجر بانتظار ربط قاعدة البيانات.</p>';
-    return;
-  }
-
-  const {data,error} = await db.from("products")
-    .select("*").eq("is_active",true).order("created_at",{ascending:false});
-
-  if(error){
-    list.innerHTML = '<p class="empty">تعذر تحميل المنتجات حالياً.</p>';
-    return;
-  }
-
-  products = data || [];
-  renderCategories();
-  renderProducts();
+ const list=$("products-list");list.innerHTML='<p class="empty">جاري تحميل المنتجات...</p>';
+ try{
+  const {data,error}=await db.from("products").select("*").eq("is_active",true).order("created_at",{ascending:false});
+  if(error)throw error;
+  products=data||[];renderCategories();renderProducts();setStatus(products.length?"تم الاتصال بقاعدة البيانات بنجاح.":"تم الاتصال بقاعدة البيانات، لكن لا توجد منتجات مضافة بعد.");
+ }catch(e){list.innerHTML='<p class="empty">تعذر تحميل المنتجات. '+(e.message||"تحقق من إعدادات قاعدة البيانات.")+'</p>';setStatus("فشل الاتصال: "+(e.message||"خطأ غير معروف"))}
 }
-
 function renderCategories(){
-  const box = document.getElementById("categories");
-  const cats = [...new Set(products.map(p=>p.category).filter(Boolean))];
-
-  box.innerHTML = '<button class="active" data-category="all">الكل</button>';
-
-  cats.forEach(cat=>{
-    const b=document.createElement("button");
-    b.textContent=cat;
-    b.dataset.category=cat;
-    box.appendChild(b);
-  });
-
-  box.querySelectorAll("button").forEach(btn=>{
-    btn.onclick=()=>{
-      box.querySelectorAll("button").forEach(x=>x.classList.remove("active"));
-      btn.classList.add("active");
-      renderProducts(btn.dataset.category);
-    };
-  });
+ const box=$("categories"),cats=[...new Set(products.map(p=>p.category).filter(Boolean))];
+ box.innerHTML='<button class="active" data-category="all">الكل</button>';
+ cats.forEach(cat=>{const b=document.createElement("button");b.textContent=cat;b.dataset.category=cat;box.appendChild(b)});
+ box.querySelectorAll("button").forEach(b=>b.onclick=()=>{box.querySelectorAll("button").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderProducts(b.dataset.category)});
 }
-
 function renderProducts(category="all"){
-  const list=document.getElementById("products-list");
-  const shown=category==="all" ? products : products.filter(p=>p.category===category);
-
-  if(!shown.length){
-    list.innerHTML='<p class="empty">لا توجد منتجات في هذا التصنيف حالياً.</p>';
-    return;
-  }
-
-  list.innerHTML="";
-  shown.forEach(p=>{
-    const card=document.createElement("article");
-    card.className="card";
-
-    const img=document.createElement("img");
-    img.src=p.images?.[0] || "";
-    img.alt=p.name;
-    img.onerror=()=>{img.style.display="none"};
-
-    const content=document.createElement("div");
-    content.className="card-content";
-
-    const title=document.createElement("h3");
-    title.textContent=p.name;
-
-    const desc=document.createElement("p");
-    desc.textContent=p.description || "";
-
-    const price=document.createElement("div");
-    price.className="price";
-    price.textContent="$"+money(p.price_usd)+" | "+money(p.price_syp)+" ل.س";
-
-    const add=document.createElement("button");
-    add.className="btn";
-    add.textContent="أضف إلى السلة";
-    add.onclick=()=>addToCart(p.id);
-
-    content.append(title,desc,price,add);
-    card.append(img,content);
-    list.appendChild(card);
-  });
+ const list=$("products-list"),shown=category==="all"?products:products.filter(p=>p.category===category);
+ if(!shown.length){list.innerHTML='<p class="empty">لا توجد منتجات مضافة حالياً. سجّل دخول المدير لإضافة المنتجات.</p>';return}
+ list.innerHTML="";
+ shown.forEach(p=>{const card=document.createElement("article");card.className="card";const img=document.createElement("img");img.src=p.images?.[0]||"";img.alt=p.name;img.onerror=()=>img.style.display="none";const c=document.createElement("div");c.className="content";const h=document.createElement("h3");h.textContent=p.name;const d=document.createElement("p");d.textContent=p.description||"";const price=document.createElement("div");price.className="price";price.textContent="$"+money(p.price_usd)+" | "+money(p.price_syp)+" ل.س";const btn=document.createElement("button");btn.className="btn";btn.textContent="أضف إلى السلة";btn.onclick=()=>addToCart(p.id);c.append(h,d,price,btn);card.append(img,c);list.append(card)});
 }
-
-function addToCart(id){
-  const item=cart.find(x=>x.id===id);
-  if(item) item.quantity++;
-  else cart.push({id,quantity:1});
-  renderCart();
-}
-
+function addToCart(id){const x=cart.find(i=>i.id===id);if(x)x.quantity++;else cart.push({id,quantity:1});renderCart()}
 function renderCart(){
-  const box=document.getElementById("cart-items");
-  const count=cart.reduce((s,x)=>s+x.quantity,0);
-  document.getElementById("cart-count").textContent=count;
-
-  if(!cart.length){
-    box.innerHTML='<p class="empty">السلة فارغة حالياً</p>';
-    document.getElementById("cart-total").textContent="الإجمالي: $0";
-    return;
-  }
-
-  box.innerHTML="";
-  let total=0;
-
-  cart.forEach(item=>{
-    const p=products.find(x=>x.id===item.id);
-    if(!p)return;
-    total+=Number(p.price_usd)*item.quantity;
-
-    const row=document.createElement("div");
-    row.className="cart-item";
-
-    const name=document.createElement("span");
-    name.textContent=p.name+" × "+item.quantity;
-
-    const price=document.createElement("span");
-    price.textContent="$"+money(p.price_usd*item.quantity);
-
-    const remove=document.createElement("button");
-    remove.textContent="حذف";
-    remove.className="btn";
-    remove.onclick=()=>{
-      cart=cart.filter(x=>x.id!==item.id);
-      renderCart();
-    };
-
-    row.append(name,price,remove);
-    box.appendChild(row);
-  });
-
-  document.getElementById("cart-total").textContent="الإجمالي: $"+money(total);
+ const box=$("cart-items");$("cart-count").textContent=cart.reduce((s,x)=>s+x.quantity,0);
+ if(!cart.length){box.innerHTML='<p class="empty">السلة فارغة حالياً</p>';$("cart-total").textContent="الإجمالي: $0";return}
+ box.innerHTML="";let total=0;
+ cart.forEach(item=>{const p=products.find(x=>x.id===item.id);if(!p)return;total+=Number(p.price_usd)*item.quantity;const row=document.createElement("div");row.className="cart-item";const name=document.createElement("span");name.textContent=p.name+" × "+item.quantity;const price=document.createElement("span");price.textContent="$"+money(p.price_usd*item.quantity);const del=document.createElement("button");del.className="btn";del.textContent="حذف";del.onclick=()=>{cart=cart.filter(x=>x.id!==item.id);renderCart()};row.append(name,price,del);box.append(row)});
+ $("cart-total").textContent="الإجمالي: $"+money(total);
 }
-
-function showCheckout(){
-  if(!cart.length){
-    alert("السلة فارغة!");
-    return;
-  }
-  document.getElementById("checkout").classList.remove("hidden");
-  document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
-}
-
-document.getElementById("checkout-form").onsubmit=async e=>{
-  e.preventDefault();
-
-  if(!db){
-    alert("قاعدة البيانات غير مربوطة بعد.");
-    return;
-  }
-
-  const button=e.target.querySelector("button[type=submit]");
-  button.disabled=true;
-  button.textContent="جاري إرسال الطلب...";
-
-  try{
-    const {data,error}=await db.rpc("create_store_order",{
-      p_customer_name:document.getElementById("customer-name").value,
-      p_phone:document.getElementById("phone").value,
-      p_governorate:document.getElementById("governorate").value,
-      p_city:document.getElementById("city").value,
-      p_address:document.getElementById("address").value,
-      p_notes:document.getElementById("notes").value,
-      p_items:cart.map(x=>({product_id:x.id,quantity:x.quantity}))
-    });
-
-    if(error) throw error;
-
-    const orderId=data;
-    const message="مرحباً، أرسلت طلباً من متجر KERAM MOBILYA. رقم الطلب: "+orderId;
-    cart=[];
-    renderCart();
-    document.getElementById("checkout-message").textContent="تم تسجيل طلبك بنجاح! رقم الطلب: "+orderId;
-    e.target.reset();
-
-    window.open("https://wa.me/963996662328?text="+encodeURIComponent(message),"_blank");
-  }catch(err){
-    document.getElementById("checkout-message").textContent="لم يتم إرسال الطلب. حاول مرة أخرى.";
-  }finally{
-    button.disabled=false;
-    button.textContent="تأكيد الطلب";
-  }
+function showCheckout(){if(!cart.length){alert("السلة فارغة!");return}$("checkout").classList.remove("hidden");$("checkout").scrollIntoView({behavior:"smooth"})}
+$("checkout-form").onsubmit=async e=>{
+ e.preventDefault();const btn=e.target.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent="جاري إرسال الطلب...";
+ try{const {data,error}=await db.rpc("create_store_order",{p_customer_name:$("customer-name").value,p_phone:$("phone").value,p_governorate:$("governorate").value,p_city:$("city").value,p_address:$("address").value,p_notes:$("notes").value,p_items:cart.map(x=>({product_id:x.id,quantity:x.quantity}))});if(error)throw error;
+ const msg="مرحباً، أرسلت طلباً من متجر KERAM MOBILYA. رقم الطلب: "+data;cart=[];renderCart();$("checkout-message").textContent="تم تسجيل طلبك بنجاح! رقم الطلب: "+data;e.target.reset();window.open("https://wa.me/963996662328?text="+encodeURIComponent(msg),"_blank");
+ }catch(err){$("checkout-message").textContent="لم يتم إرسال الطلب: "+(err.message||"تحقق من الاتصال والصلاحيات.")}finally{btn.disabled=false;btn.textContent="تأكيد الطلب"}
 };
-
-document.getElementById("login-form").onsubmit=async e=>{
-  e.preventDefault();
-  if(!db)return;
-
-  const {error}=await db.auth.signInWithPassword({
-    email:document.getElementById("admin-email").value,
-    password:document.getElementById("admin-password").value
-  });
-
-  if(error){
-    document.getElementById("admin-message").textContent="تعذر تسجيل الدخول. تحقق من البيانات.";
-    return;
-  }
-
-  document.getElementById("admin-dashboard").classList.remove("hidden");
-  document.getElementById("admin-message").textContent="تم تسجيل الدخول.";
-  loadOrders();
+$("login-form").onsubmit=async e=>{
+ e.preventDefault();const {error}=await db.auth.signInWithPassword({email:$("admin-email").value,password:$("admin-password").value});
+ if(error){$("admin-message").textContent="تعذر تسجيل الدخول: "+error.message;return}
+ $("admin-dashboard").classList.remove("hidden");$("admin-message").textContent="تم تسجيل الدخول.";loadOrders();
 };
-
-async function logout(){
-  if(!db)return;
-  await db.auth.signOut();
-  document.getElementById("admin-dashboard").classList.add("hidden");
-  document.getElementById("admin-message").textContent="تم تسجيل الخروج.";
-}
-
-document.getElementById("product-form").onsubmit=async e=>{
-  e.preventDefault();
-  if(!db)return;
-
-  const button=e.target.querySelector("button[type=submit]");
-  button.disabled=true;
-
-  try{
-    let imageUrl="";
-    const file=document.getElementById("product-image").files[0];
-
-    if(file){
-      const ext=file.name.split(".").pop().toLowerCase();
-      const path=crypto.randomUUID()+"."+ext;
-      const {error:uploadError}=await db.storage.from("product-images").upload(path,file);
-      if(uploadError)throw uploadError;
-
-      const {data}=db.storage.from("product-images").getPublicUrl(path);
-      imageUrl=data.publicUrl;
-    }
-
-    const {error}=await db.from("products").insert({
-      name:document.getElementById("product-name").value,
-      description:document.getElementById("product-description").value,
-      category:document.getElementById("product-category").value,
-      price_usd:Number(document.getElementById("product-usd").value),
-      price_syp:Number(document.getElementById("product-syp").value),
-      images:imageUrl?[imageUrl]:[],
-      is_active:true
-    });
-
-    if(error)throw error;
-
-    alert("تمت إضافة المنتج بنجاح.");
-    e.target.reset();
-    loadProducts();
-  }catch(err){
-    alert("تعذرت إضافة المنتج. تحقق من الاتصال والصلاحيات.");
-  }finally{
-    button.disabled=false;
-  }
+async function logout(){await db.auth.signOut();$("admin-dashboard").classList.add("hidden");$("admin-message").textContent="تم تسجيل الخروج."}
+$("product-form").onsubmit=async e=>{
+ e.preventDefault();const btn=e.target.querySelector('button[type="submit"]');btn.disabled=true;
+ try{let imageUrl="";const file=$("product-image").files[0];if(file){const ext=file.name.split(".").pop().toLowerCase(),path=crypto.randomUUID()+"."+ext;const {error}=await db.storage.from("product-images").upload(path,file);if(error)throw error;imageUrl=db.storage.from("product-images").getPublicUrl(path).data.publicUrl}
+ const {error}=await db.from("products").insert({name:$("product-name").value,description:$("product-description").value,category:$("product-category").value,price_usd:Number($("product-usd").value),price_syp:Number($("product-syp").value),images:imageUrl?[imageUrl]:[],is_active:true});if(error)throw error;alert("تمت إضافة المنتج.");e.target.reset();loadProducts();
+ }catch(err){alert("تعذرت إضافة المنتج: "+(err.message||"تحقق من الصلاحيات."))}finally{btn.disabled=false}
 };
-
 async function loadOrders(){
-  const box=document.getElementById("orders-list");
-  box.textContent="جاري تحميل الطلبات...";
-
-  const {data,error}=await db.from("orders")
-    .select("*").order("created_at",{ascending:false}).limit(30);
-
-  if(error){
-    box.textContent="تعذر تحميل الطلبات. تحقق من صلاحيات المدير.";
-    return;
-  }
-
-  box.innerHTML="";
-  if(!data.length){
-    box.textContent="لا توجد طلبات حتى الآن.";
-    return;
-  }
-
-  data.forEach(order=>{
-    const div=document.createElement("div");
-    div.className="admin-box";
-
-    const info=document.createElement("p");
-    info.textContent="العميل: "+order.customer_name+
-      " | الهاتف: "+order.phone+
-      " | المحافظة: "+order.governorate+
-      " | الإجمالي: $"+money(order.total_usd)+
-      " | الحالة: "+order.status;
-
-    const status=document.createElement("select");
-    ["new","contacted","confirmed","preparing","shipped","completed","cancelled"]
-      .forEach(s=>{
-        const option=document.createElement("option");
-        option.value=s;
-        option.textContent=s;
-        option.selected=s===order.status;
-        status.appendChild(option);
-      });
-
-    const save=document.createElement("button");
-    save.className="btn";
-    save.textContent="تحديث الحالة";
-    save.onclick=async()=>{
-      const {error}=await db.from("orders")
-        .update({status:status.value}).eq("id",order.id);
-      alert(error?"تعذر تحديث الحالة":"تم تحديث الحالة");
-    };
-
-    div.append(info,status,save);
-    box.appendChild(div);
-  });
+ const box=$("orders-list");box.textContent="جاري تحميل الطلبات...";
+ const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false}).limit(30);
+ if(error){box.textContent="تعذر تحميل الطلبات: "+error.message;return}
+ box.innerHTML="";if(!data?.length){box.textContent="لا توجد طلبات حتى الآن.";return}
+ data.forEach(o=>{const div=document.createElement("div");div.className="admin-box";const info=document.createElement("p");info.textContent="العميل: "+o.customer_name+" | الهاتف: "+o.phone+" | المحافظة: "+o.governorate+" | الإجمالي: $"+money(o.total_usd)+" | الحالة: "+o.status;const select=document.createElement("select");["new","contacted","confirmed","preparing","shipped","completed","cancelled"].forEach(s=>{const op=document.createElement("option");op.value=s;op.textContent=s;op.selected=s===o.status;select.append(op)});const save=document.createElement("button");save.className="btn";save.textContent="تحديث الحالة";save.onclick=async()=>{const {error}=await db.from("orders").update({status:select.value}).eq("id",o.id);alert(error?"تعذر تحديث الحالة: "+error.message:"تم تحديث الحالة")};div.append(info,select,save);box.append(div)});
 }
-
 loadProducts();
 </script>
-</body>
-</html>
+</body></html>
